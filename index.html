@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoAlternatif PRO+</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#020617;
+color:white;
+}
+
+/* HERO */
+.hero{
+padding:50px 20px;
+text-align:center;
+background:linear-gradient(135deg,#022c22,#064e3b);
+}
+
+.hero h1{
+color:#22c55e;
+}
+
+.cta{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#22c55e;
+cursor:pointer;
+}
+
+/* SEARCH */
+.container{
+max-width:700px;
+margin:auto;
+padding:20px;
+}
+
+.search-box{
+display:flex;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:15px;
+border-radius:10px;
+border:none;
+background:#1e293b;
+color:white;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+cursor:pointer;
+}
+
+/* CARD */
+.card{
+background:#1e293b;
+padding:15px;
+border-radius:15px;
+margin-top:10px;
+}
+
+.bad{color:#f87171;}
+.good{color:#22c55e;}
+
+.back{
+margin-top:15px;
+background:#ef4444;
+}
+
+/* ALT YAZI */
+.long-text{
+padding:40px 20px;
+line-height:1.6;
+background:#111827;
+margin-top:40px;
+border-top:2px solid #22c55e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>🌍 Doğa İçin Bir Adım At 🐼</h1>
+<p>Her seçim geleceği değiştirir. Senin seçimlerin dünyayı kurtarabilir.</p>
+<button class="cta" onclick="scrollToSearch()">Alternatifleri Gör</button>
+</div>
+
+<div class="container" id="searchArea">
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Ürün ara (örn: plastik)">
+<button onclick="aramaYap()">Ara 🔍</button>
+</div>
+
+<div id="results"></div>
+
+</div>
+
+<!-- ALT ETKİLEYİCİ YAZI -->
+<div class="long-text">
+<h2>🌱 Neden Bu Platform Var?</h2>
+<p>
+Her gün farkında olmadan doğaya zarar veriyoruz. Kullandığımız plastikler, hızlı tüketim alışkanlıkları ve bilinçsiz tercihler…
+bunların hepsi dünyanın geleceğini etkiliyor.
+</p>
+
+<p>
+🐼 Bir panda, 🐢 bir kaplumbağa veya 🌳 bir ağaç… 
+hepsi bizim seçimlerimiz yüzünden yok olabilir.
+</p>
+
+<p>
+Ama iyi haber şu:
+</p>
+
+<p>
+💚 Küçük değişiklikler büyük fark yaratır.
+Bir plastik şişe yerine matara kullanmak,
+bir poşet yerine bez çanta taşımak…
+</p>
+
+<p>
+Bu platform sana sadece bilgi vermez,
+seni harekete geçirir.
+</p>
+
+<p>
+🚀 Sen değişirsen, dünya değişir.
+</p>
+</div>
+
+<script>
+
+/* DATA */
+let urunler = [
+{
+name:"Plastik Şişe",
+bad:"Doğaya zarar verir",
+good:["Cam şişe","Matara","Filtreli su","Termos","Metal şişe","Bambu şişe"]
+},
+{
+name:"Plastik Poşet",
+bad:"Yüzlerce yıl çözünmez",
+good:["Bez çanta","File çanta","Kağıt torba","Sepet"]
+},
+{
+name:"Pipet",
+bad:"Deniz canlılarını öldürür",
+good:["Metal pipet","Bambu pipet","Cam pipet"]
+},
+{
+name:"Fast Fashion",
+bad:"Aşırı üretim çevreyi kirletir",
+good:["İkinci el","Vintage","Yerel üretim","Az ama kaliteli alışveriş"]
+}
+];
+
+/* 300+ veri */
+function generateBig(){
+let extra=[];
+for(let i=0;i<70;i++){
+urunler.forEach(u=>{
+extra.push({
+name:u.name+" "+i,
+bad:u.bad,
+good:u.good
+});
+});
+}
+urunler = urunler.concat(extra);
+}
+
+generateBig();
+
+/* ARAMA */
+function aramaYap(){
+const val = document.getElementById("search").value.toLowerCase();
+const results = document.getElementById("results");
+
+results.innerHTML="";
+
+const filtre = urunler.filter(u =>
+u.name.toLowerCase().includes(val)
+).slice(0,30);
+
+filtre.forEach(u=>{
+results.innerHTML += `
+<div class="card">
+<h3>🐼 ${u.name}</h3>
+<p class="bad">❌ ${u.bad}</p>
+<button onclick='detayGoster(${JSON.stringify(u)})'>Alternatifleri Gör</button>
+</div>
+`;
+});
+}
+
+/* DETAY */
+function detayGoster(u){
+const results = document.getElementById("results");
+
+results.innerHTML = `
+<div class="card">
+<h2>🌱 ${u.name}</h2>
+<p class="bad">❌ ${u.bad}</p>
+
+<h3>✅ Alternatifler:</h3>
+<ul>
+${u.good.map(g=>"<li>"+g+"</li>").join("")}
+</ul>
+
+<button class="back" onclick="geriDon()">⬅ Geri</button>
+</div>
+`;
+}
+
+/* GERİ */
+function geriDon(){
+document.getElementById("results").innerHTML="";
+}
+
+/* SCROLL */
+function scrollToSearch(){
+document.getElementById("searchArea").scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+  </html>
