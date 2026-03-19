@@ -1,0 +1,1 @@
+# sinanxlord00do-amizikoruyalim
